@@ -268,27 +268,25 @@
 |addressDetail|body|string|상세 주소|
 |requirement|body|string|배송 요청사항|
 |prime|body|number|기본 배송지 여부|
-#### Response 200
+#### Response
 ```json
 {
+    "_status": 200,
     "message": "새로운 배송지를 추가했어요."
 }
-```
-#### Response 400
-```json
+
 {
+    "_status": 400,
     "message": "배송지는 10개 까지만 추가할 수 있어요."
 }
-```
-#### Response 403
-```json
+
 {
+    "_status": 403,
     "message": "해당 기능을 사용할 권한이 없어요."
 }
-```
-#### Response 404
-```json
+
 {
+    "_status": 404,
     "message": "해당 사용자의 데이터가 서버에 존재하지 않아요."
 }
 ```
