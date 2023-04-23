@@ -253,3 +253,43 @@
 }
 ```
 
+### 사용자의 배송 주소 등록
+> **POST** /api/user/:userId/shipping-address|
+- 새로운 배송 주소를 등록합니다.
+#### Request Parameters
+|Parameter|Target|Type|Description|
+|---|---|---|---|
+|userId|param|number|회원 PK|
+|name|body|string|배송지 이름|
+|recipient|body|string|수령인 이름|
+|contact|body|string|연락처|
+|postcode|body|string|우편 번호|
+|address|body|string|주소|
+|addressDetail|body|string|상세 주소|
+|requirement|body|string|배송 요청사항|
+|prime|body|number|기본 배송지 여부|
+#### Response 200
+```json
+{
+    "message": "새로운 배송지를 추가했어요."
+}
+```
+#### Response 400
+```json
+{
+    "message": "배송지는 10개 까지만 추가할 수 있어요."
+}
+```
+#### Response 403
+```json
+{
+    "message": "해당 기능을 사용할 권한이 없어요."
+}
+```
+#### Response 404
+```json
+{
+    "message": "해당 사용자의 데이터가 서버에 존재하지 않아요."
+}
+```
+
