@@ -9,7 +9,7 @@
     }
 }
 ```
-
+<span style="colod: red">red</span>
 ## API 목록
 |API|Description|
 |---|---|
@@ -32,7 +32,8 @@
 |password|string|비밀번호|
 |passwordCheck|string|비밀번호 재확인|
 
-#### Response 200
+<b style="color: blue">lol</b>
+#### <span style="color: green">Response 200</span>
 ```json
 {
     "message": "${username} 아이디로 가입 성공했어요!"
