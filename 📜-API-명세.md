@@ -10,6 +10,7 @@
 }
 ```
 ## API 목록
+### [auth](#auth-1)
 |API|Description|
 |---|---|
 |**POST** /api/auth/signup|[회원가입](#회원가입)|
@@ -17,20 +18,26 @@
 |**POST** /api/auth/logout|[로그아웃](#로그아웃)|
 |**POST** /api/auth/verify|[로그인 토큰 검증](#로그인-토큰-검증)|
 
-## auth
+### [user](#)
+|API|Description|
+|---|---|
+|**GET** /api/user/:userId|[사용자 상세 조회](#)|
+|**PUT** /api/user/:userId/profile|[사용자 프로필 변경](#)|
+|**GET** /api/user/:userId/trade-history|[사용자의 교환 내역 조회](#)|
+|**GET** /api/user/:userId/shipping-address|[사용자의 배송 주소 목록 조회](#)|
+|**POST** /api/user/:userId/shipping-address|[사용자의 배송 주소 등록](#)|
 
+## auth
 ### 회원가입
 > **POST** /api/auth/signup
 - 요청 받은 파라미터로 데이터베이스에 새로운 회원 정보를 생성합니다.
-
 #### Request Parameters
-|Parameter|Type|Description|
-|---|---|---|
-|username|string|아이디|
-|nickname|string|닉네임|
-|password|string|비밀번호|
-|passwordCheck|string|비밀번호 재확인|
-
+|Parameter|Target|Type|Description|
+|---|---|---|---|
+|username|body|string|아이디|
+|nickname|body|string|닉네임|
+|password|body|string|비밀번호|
+|passwordCheck|body|string|비밀번호 재확인|
 #### Response 200
 ```json
 {
@@ -41,13 +48,11 @@
 ### 로그인
 > **POST** /api/auth/login
 - 요청 받은 파라미터로 로그인하고 액세스 토큰을 요청합니다.
-
 #### Request Parameters
-|Parameter|Type|Description|
-|---|---|---|
-|username|string|아이디|
-|password|string|비밀번호|
-
+|Parameter|Target|Type|Description|
+|---|---|---|---|
+|username|body|string|아이디|
+|password|body|string|비밀번호|
 #### Response 200
 ```json
 {
@@ -64,18 +69,15 @@
 ### 로그아웃
 > **POST** /api/auth/logout
 - 브라우저의 `httpOnly` 쿠키에 보관된 사용자의 액세스 토큰 정보를 삭제합니다.
-
 #### Response 200
 ```json
 {
     "message": "로그아웃 완료"
 }
 ```
-
 ### 로그인 토큰 검증
 > **POST** /api/auth/verify
 - 리액트 앱이 맨 처음 실행되었을 때 브라우저가 갖고 있는 액세스 토큰이 유효한 것인지를 검증합니다.
-
 #### Response 200
 ```json
 {
@@ -88,10 +90,34 @@
     }
 }
 ```
-
 #### Response 401
 ```json
 {
     "message": "로그인 인증 실패"
+}
+```
+
+## user
+### 사용자 상세 조회
+> **GET** /api/user/:userId
+- 사용자의 상세 정보를 조회합니다.
+
+|Parameter|Target|Type|Description|
+|---|---|---|---|
+|userId|param|number|회원 PK|
+#### Response 200
+```json
+{
+    "message": "사용자 상세 정보를 조회했어요.",
+    "userId": "1",
+    "username": "wannav",
+    "role": "user",
+    "strategy": "local"
+}
+```
+#### Response 404
+```json
+{
+    "message": "해당 사용자의 데이터가 서버에 존재하지 않아요."
 }
 ```
