@@ -165,15 +165,8 @@
 #### Response 200
 ```js
 {
-    "message": "교환 내역을 조회했습니다."
-    "histories": {
-        "logId": number,
-        "voucherId": number,
-        "photo": Photo,
-        "originUser": User,
-        "destUser": User,
-        "loggedTime": string,
-    }
+    "message": "교환 내역을 조회했습니다.",
+    "histories": TradeHistory[]
 }
 ```
 #### Response 403
