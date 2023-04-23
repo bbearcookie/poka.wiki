@@ -21,14 +21,14 @@
 |**POST** /api/auth/logout|[로그아웃](#로그아웃)|
 |**POST** /api/auth/verify|[로그인 토큰 검증](#로그인-토큰-검증)|
 
-### [user/](#)
+### [user/](#user-1)
 |API|Description|
 |---|---|
-|**GET** /api/user/:userId|[사용자 상세 조회](#)|
-|**PUT** /api/user/:userId/profile|[사용자 프로필 변경](#)|
-|**GET** /api/user/:userId/trade-history|[사용자의 교환 내역 조회](#)|
-|**GET** /api/user/:userId/shipping-address|[사용자의 배송 주소 목록 조회](#)|
-|**POST** /api/user/:userId/shipping-address|[사용자의 배송 주소 등록](#)|
+|**GET** /api/user/:userId|[사용자 상세 조회](#사용자-상세-조회)|
+|**PUT** /api/user/:userId/profile|[사용자 프로필 변경](#사용자-프로필-변경)|
+|**GET** /api/user/:userId/trade-history|[사용자의 교환 내역 조회](#사용자의-교환-내역-조회)|
+|**GET** /api/user/:userId/shipping-address|[사용자의 배송 주소 목록 조회](#사용자의-배송-주소-목록-조회)|
+|**POST** /api/user/:userId/shipping-address|[사용자의 배송 주소 등록](#사용자의-배송-주소-등록)|
 
 ## auth/
 ### 회원가입
