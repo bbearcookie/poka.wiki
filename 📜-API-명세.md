@@ -34,7 +34,7 @@
 ### 회원가입
 > **POST** /api/auth/signup
 - 요청 받은 파라미터로 데이터베이스에 새로운 회원 정보를 생성합니다.
-##### Request Parameters
+#### Request Parameters
 |Parameter|Target|Type|Description|
 |---|---|---|---|
 |username|body|string|아이디|
