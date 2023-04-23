@@ -1,8 +1,9 @@
 ## 공통 응답
-#### Response 409
+#### Response
 - 유효성 검사 실패시의 응답입니다.
 ```json
 {
+    "_status: 409,
     "message": "올바른 정보를 입력해주세요!"
     "errors": {
         "message": "${유효성 검사 부분에서 반환한 메시지}",
@@ -110,7 +111,7 @@
 |Parameter|Target|Type|Description|
 |---|---|---|---|
 |userId|param|number|회원 PK|
-#### Response 200
+#### Response
 ```json
 {
     "_status": 200,
