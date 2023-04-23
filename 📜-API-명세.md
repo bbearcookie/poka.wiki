@@ -12,7 +12,7 @@
 ```
 
 ## API 목록
-### [auth](#auth-1)
+### [auth/](#auth-1)
 |API|Description|
 |---|---|
 |**POST** /api/auth/signup|[회원가입](#회원가입)|
@@ -20,7 +20,7 @@
 |**POST** /api/auth/logout|[로그아웃](#로그아웃)|
 |**POST** /api/auth/verify|[로그인 토큰 검증](#로그인-토큰-검증)|
 
-### [user](#)
+### [user/](#)
 |API|Description|
 |---|---|
 |**GET** /api/user/:userId|[사용자 상세 조회](#)|
@@ -29,7 +29,7 @@
 |**GET** /api/user/:userId/shipping-address|[사용자의 배송 주소 목록 조회](#)|
 |**POST** /api/user/:userId/shipping-address|[사용자의 배송 주소 등록](#)|
 
-## auth
+## auth/
 ### 회원가입
 > **POST** /api/auth/signup
 - 요청 받은 파라미터로 데이터베이스에 새로운 회원 정보를 생성합니다.
@@ -99,7 +99,7 @@
 }
 ```
 
-## user
+## user/
 ### 사용자 상세 조회
 > **GET** /api/user/:userId
 - 사용자의 상세 정보를 조회합니다.
