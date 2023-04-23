@@ -86,6 +86,17 @@
 |**GET** /api/voucher/:voucherId/log|[소유권 기록 조회](#소유권-기록-조회)|
 |**GET** /api/voucher/:voucherId/trade|[소유권으로 등록한 교환글 조회](#소유권으로-등록한-교환글-조회)|
 
+### [trade/](#trade-1)
+|API|Description|
+|---|---|
+|**GET** /api/trade|[교환글 목록 조회](#교환글-목록-조회)|
+|**POST** /api/trade|[교환글 등록](#교환글-등록)|
+|**GET** /api/trade/:tradeId|[교환글 상세 조회](#교환글-상세-조회)|
+|**PUT** /api/trade/:tradeId|[교환글 수정](#교환글-수정)|
+|**DELETE** /api/trade/:tradeId|[교환글 삭제](#교환글-삭제)|
+|**GET** /api/trade/:tradeId/exchange|[교환 가능 여부 확인](#교환-가능-여부-확인)|
+|**POST** /api/trade/:tradeId/exchange|[교환](#교환)|
+
 ## auth/
 ### 회원가입
 > **POST** /api/auth/signup
@@ -995,6 +1006,129 @@
 }
 ```
 
+## trade/
+### 교환글 목록 조회
+> **GET** /api/trade
+- 해당 검색 필터에 해당하는 소유권 목록 정보를 조회합니다.
+#### Request Parameters
+|Parameter|Target|Type|Description|
+|---|---|---|---|
+|pageParam|query|number|페이지 번호|
+|filter|query|Object|검색 필터|
+|filter.groupId|query|number|조회할 교환글이 등록된 대상 그룹 ID|
+|filter.memberId|query|number|조회할 교환글이 등록된 대상 멤버 ID|
+|filter.userId|query|number|교환글 등록자 회원 PK|
+|filter.excludeUserId|query|number|조회에서 제외할 교환글 등록자 회원 PK|
+|filter.state|query|"all" or "trading" or "traded"|조회할 소유권 상태|
+#### Response
+```json
+{
+    "_status": 200,
+    "message": "거래글 목록을 조회했습니다.",
+    "trades": [
+        {
+            "tradeId": 9,
+            "state": "trading",
+            "amount": 2,
+            "writtenTime": "2023-04-21T17:18:04.000Z",
+            "tradedTime": null,
+            "voucher": {
+                "voucherId": 23,
+                "photocardId": 207,
+                "name": "SIGNAL",
+                "imageName": "207_1681899933197.png",
+                "groupData": {
+                    "groupId": 2,
+                    "name": "TWICE"
+                },
+                "memberData": {
+                    "memberId": 9,
+                    "name": "정연"
+                }
+            },
+            "author": {
+                "userId": 4,
+                "username": "user1",
+                "nickname": "교환매니아",
+                "imageName": "4_1681972498621.png"
+            },
+            "wantcards": [
+                {
+                    "photocardId": 3,
+                    "name": "BE",
+                    "imageName": "3_1681736475429.png",
+                    "memberData": {
+                        "memberId": 1,
+                        "name": "진"
+                    },
+                    "groupData": {
+                        "groupId": 1,
+                        "name": "BTS"
+                    }
+                },
+                {
+                    "photocardId": 5,
+                    "name": "BUTTER",
+                    "imageName": "5_1681736475431.png",
+                    "memberData": {
+                        "memberId": 1,
+                        "name": "진"
+                    },
+                    "groupData": {
+                        "groupId": 1,
+                        "name": "BTS"
+                    }
+                }
+            ]
+        }
+    ],
+    "paging": {
+        "pageParam": 0,
+        "hasNextPage": false
+    }
+}
+```
+
+### 교환글 등록
+> **POST** /api/trade
+- 교환글을 등록합니다.
+#### Request Parameters
+|Parameter|Target|Type|Description|
+|---|---|---|---|
+|voucherId|body|number|교환에 등록할 소유권 ID|
+|wantPhotocardIds|body|number[]|받으려는 포토카드 ID 목록|
+|amount|body|number|교환의 대가로 받으려는 포토카드 갯수|
+#### Response
+```json
+{
+    "_status": 200,
+    "message": "교환글을 작성했어요."
+}
+{
+    "_status": 400,
+    "message": "사용하려는 소유권이 이용 가능한 상태가 아니에요."
+}
+{
+    "_status": 400,
+    "message": "사용하려는 소유권이 당신의 것이 아니에요."
+}
+{
+    "_status": 400,
+    "message": "받을 포토카드는 등록할 소유권과 같은 종류일 수 없어요."
+}
+{
+    "_status": 404,
+    "message": "받을 포토카드의 정보가 올바르지 않아요."
+}
+{
+    "_status": 404,
+    "message": "로그인한 사용자의 정보가 올바르지 않아요."
+}
+{
+    "_status": 404,
+    "message": "사용하려는 소유권이 존재하지 않아요."
+}
+```
 
 ### 제목
 > API정보
