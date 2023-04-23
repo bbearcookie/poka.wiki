@@ -1707,17 +1707,96 @@
 }
 ```
 
-### 제목
-> API정보
-- 설명
+### 결제 검증
+> **POST** /api/shipping/request/:requestId/payment
+- 리액트 앱에서 아임포트 모듈을 통해 결제한 정보가 위변조 없이 정확하게 되었는지를 확인하고, 결제 상태를 데이터베이스에 업데이트 합니다.
 #### Request Parameters
 |Parameter|Target|Type|Description|
 |---|---|---|---|
-|userId|param|number|회원 PK|
+|requestId|param|number|배송 요청 ID|
+|impUID|body|string|아임포트 결제 고유 ID|
 #### Response
 ```json
 {
+    "_status": 200,
+    "message": "배송비가 결제되었어요."
+}
+{
+    "_status": 200,
+    "message": "위조된 결과가 확인되었어요."
+}
+{
+    "_status": 404,
+    "message": "해당 배송 요청을 찾지 못했어요."
+}
+{
+    "_status": 404,
+    "message": "포트원 결제 정보를 찾지 못했어요."
+}
+```
+
+### 결제 환불
+> **POST** /api/shipping/request/:requestId/refund
+- 배송 요청하기 위해 결제했던 배송비를 취소하고 환불 처리합니다.
+#### Request Parameters
+|Parameter|Target|Type|Description|
+|---|---|---|---|
+|requestId|param|number|배송 요청 ID|
+#### Response
+```json
+{
+    "_status": 200,
+    "message": "결제 금액이 환불되었어요."
+}
+{
+    "_status": 400,
+    "message": "${아임포트 결제 모듈로부터 받은 처리 오류 메시지}"
+}
+{
+    "_status": 400,
+    "message": "관리자가 이미 배송 처리한 경우에는 취소할 수 없어요."
+}
+{
     "_status": 403,
     "message": "해당 기능을 사용할 권한이 없어요."
+}
+{
+    "_status": 404,
+    "message": "해당 배송 요청을 찾지 못했어요."
+}
+{
+    "_status": 404,
+    "message": "해당 결제 정보를 찾지 못했어요."
+}
+```
+
+### 발송 완료 처리
+> **POST** /api/shipping/request/:requestId/approve
+- 관리자가 배송 요청에 대해서 적절하게 발송하고, 그에 따라 배송 요청의 상태를 발송 완료로 변경합니다.
+#### Request Parameters
+|Parameter|Target|Type|Description|
+|---|---|---|---|
+|requestId|param|number|배송 요청 ID|
+#### Response
+```json
+{
+    "_status": 200,
+    "message": "발송 완료 처리 되었어요."
+}
+{
+    "_status": 400,
+    "message": "이미 완료 처리된 요청이에요."
+}
+{
+    "_status": 400,
+    "message": "아직 결제되지 않은 배송 요청은 발송 완료할 수 없어요."
+}
+{
+    "_status": 403,
+    "message": "해당 기능을 사용할 권한이 없어요."
+}
+{
+    "_status": 404,
+    "message": "해당 배송 요청을 찾지 못했어요."
 }
 ```
