@@ -40,9 +40,10 @@
 |nickname|body|string|닉네임|
 |password|body|string|비밀번호|
 |passwordCheck|body|string|비밀번호 재확인|
-#### Response 200
+#### Response
 ```json
 {
+    "_status": 200,
     "message": "${username} 아이디로 가입 성공했어요!"
 }
 ```
@@ -55,9 +56,10 @@
 |---|---|---|---|
 |username|body|string|아이디|
 |password|body|string|비밀번호|
-#### Response 200
+#### Response
 ```json
 {
+    "_status": 200,
     "message": "로그인 성공!",
     "user": {
         "userId": "1",
@@ -71,18 +73,20 @@
 ### 로그아웃
 > **POST** /api/auth/logout
 - 브라우저의 `httpOnly` 쿠키에 보관된 사용자의 액세스 토큰 정보를 삭제합니다.
-#### Response 200
+#### Response
 ```json
 {
+    "_status": 200,
     "message": "로그아웃 완료"
 }
 ```
 ### 로그인 토큰 검증
 > **POST** /api/auth/verify
 - 리액트 앱이 맨 처음 실행되었을 때 브라우저가 갖고 있는 액세스 토큰이 유효한 것인지를 검증합니다.
-#### Response 200
+#### Response
 ```json
 {
+    "_status": 200,
     "message": "로그인 인증 성공",
     "user": {
         "userId": "1",
@@ -91,10 +95,9 @@
         "strategy": "local",
     }
 }
-```
-#### Response 401
-```json
+
 {
+    "_status": 401,
     "message": "로그인 인증 실패"
 }
 ```
@@ -110,16 +113,16 @@
 #### Response 200
 ```json
 {
+    "_status": 200,
     "message": "사용자 상세 정보를 조회했어요.",
     "userId": "1",
     "username": "wannav",
     "role": "user",
     "strategy": "local"
 }
-```
-#### Response 404
-```json
+
 {
+    "_status": 404,
     "message": "해당 사용자의 데이터가 서버에 존재하지 않아요."
 }
 ```
@@ -133,21 +136,20 @@
 |userId|param|number|회원 PK|
 |nickname|body|string|닉네임|
 |image|body|file|이미지 파일|
-#### Response 200
+#### Response
 ```json
 {
+    "_status": 200
     "message": "프로필 정보를 수정했어요."
 }
-```
-#### Response 403
-```json
+
 {
+    "_status": 403
     "message": "해당 기능을 사용할 권한이 없어요."
 }
-```
-#### Response 404
-```json
+
 {
+    "_status": 404
     "message": "수정하려는 사용자의 데이터가 서버에 존재하지 않아요."
 }
 ```
@@ -162,9 +164,10 @@
 |filter|body|Object|검색 필터|
 |filter.startDate|body|Date|조회 시작할 교환일|
 |filter.endDate|body|Date|조회 종료할 교환일|
-#### Response 200
+#### Response
 ```json
 {
+    "_status": 200,
     "message": "교환 내역을 조회했습니다.",
     "histories": [{
         "logId": 1,
@@ -193,10 +196,9 @@
         "loggedTime": "2023-04-20T09:10:16.000Z",
     }]
 }
-```
-#### Response 403
-```json
+
 {
+    "_status": 403
     "message": "해당 기능을 사용할 권한이 없어요."
 }
 ```
@@ -208,9 +210,10 @@
 |Parameter|Target|Type|Description|
 |---|---|---|---|
 |userId|param|number|회원 PK|
-#### Response 200
+#### Response
 ```json
 {
+    "_status": 200,
     "message": "해당 사용자의 배송지 목록을 조회했어요.",
     "addresses": [
         {
@@ -239,16 +242,14 @@
         }
     ]
 }
-```
-#### Response 403
-```json
+
 {
+    "_status": 403,
     "message": "해당 기능을 사용할 권한이 없어요."
 }
-```
-#### Response 404
-```json
+
 {
+    "_status": 404,
     "message": "수정하려는 사용자의 데이터가 서버에 존재하지 않아요."
 }
 ```
