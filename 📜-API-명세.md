@@ -11,49 +11,6 @@
 }
 ```
 
-## 데이터 타입
-### Group
-```js
-{
-    "groupId": number;
-    "name": string;
-    "imageName": string;
-}
-```
-### Member
-```js
-{
-    "memberId": number;
-    "groupId": number;
-    "name": string;
-}
-```
-### Photo
-```js
-    "photocardId": number;
-    "name": string;
-    "imageName": string;
-    "groupData": Pick<Group, "groupId" | "name">;
-    "memberData": Pick<Member, "memberId" | "name">;
-```
-### Address
-```js
-{
-    "addressId": number;
-    "userId": number;
-    "name": string;
-    "recipient": string;
-    "contact": string;
-    "postcode": string;
-    "address": string;
-    "addressDetail": string;
-    "requirement": string;
-    "prime": number;
-}
-```
-
-
-
 ## API 목록
 ### [auth](#auth-1)
 |API|Description|
