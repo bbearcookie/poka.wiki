@@ -163,10 +163,35 @@
 |filter.startDate|body|Date|조회 시작할 교환일|
 |filter.endDate|body|Date|조회 종료할 교환일|
 #### Response 200
-```js
+```json
 {
     "message": "교환 내역을 조회했습니다.",
-    "histories": TradeHistory[]
+    "histories": [{
+        "logId": 1,
+        "voucherId": 1,
+        "photo": {
+            "photocardId": 1,
+            "name": "MAP OF THE SOUL 7",
+            "imageName": "1_41311514132.png",
+            "groupData": {
+                "groupId": 1,
+                "name": "BTS"
+            }
+        },
+        "originUser": {
+            "userId": "1",
+            "username": "wannav",
+            "role": "user",
+            "strategy": "local"
+        },
+        "destUser": {
+            "userId": "2",
+            "username": "user1",
+            "role": "user",
+            "strategy": "local"
+        },
+        "loggedTime": "2023-04-20T09:10:16.000Z",
+    }]
 }
 ```
 #### Response 403
@@ -184,10 +209,35 @@
 |---|---|---|---|
 |userId|param|number|회원 PK|
 #### Response 200
-```js
+```json
 {
     "message": "해당 사용자의 배송지 목록을 조회했어요.",
-    "addresses": Address[]
+    "addresses": [
+        {
+            "addressId": 2,
+            "userId": 5,
+            "name": "우리집",
+            "recipient": "김영희",
+            "contact": "010-3333-3333",
+            "postcode": "11611",
+            "address": "경기 의정부시 가금로 29 (지승메디컬프라자)",
+            "addressDetail": "303호",
+            "requirement": "부재 시 택배함에 놓아주세요.",
+            "prime": 1
+        },
+        {
+            "addressId": 3,
+            "userId": 5,
+            "name": "지하철",
+            "recipient": "김영희",
+            "contact": "010-3333-3333",
+            "postcode": "11650",
+            "address": "경기 의정부시 신흥로 237 (의정부경전철 의정부역)",
+            "addressDetail": "",
+            "requirement": "부재 시 경비실에 맡겨주세요.",
+            "prime": 0
+        }
+    ]
 }
 ```
 #### Response 403
