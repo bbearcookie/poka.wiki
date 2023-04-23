@@ -1,5 +1,6 @@
 ## 공통 응답
-#### Response 409 (유효성 검사 실패시)
+#### Response 409
+- 유효성 검사 실패시의 응답입니다.
 ```json
 {
     "message": "올바른 정보를 입력해주세요!"
@@ -9,6 +10,50 @@
     }
 }
 ```
+
+## 데이터 타입
+### Group
+```js
+{
+    "groupId": number;
+    "name": string;
+    "imageName": string;
+}
+```
+### Member
+```js
+{
+    "memberId": number;
+    "groupId": number;
+    "name": string;
+}
+```
+### Photo
+```js
+    "photocardId": number;
+    "name": string;
+    "imageName": string;
+    "groupData": Pick<Group, "groupId" | "name">;
+    "memberData": Pick<Member, "memberId" | "name">;
+```
+### Address
+```js
+{
+    "addressId": number;
+    "userId": number;
+    "name": string;
+    "recipient": string;
+    "contact": string;
+    "postcode": string;
+    "address": string;
+    "addressDetail": string;
+    "requirement": string;
+    "prime": number;
+}
+```
+
+
+
 ## API 목록
 ### [auth](#auth-1)
 |API|Description|
@@ -124,6 +169,7 @@
 
 ### 사용자 프로필 변경
 > **PUT** /api/user/:userId/profile
+- 사용자의 닉네임과 프로필 이미지를 변경합니다.
 #### Request Parameters
 |Parameter|Target|Type|Description|
 |---|---|---|---|
@@ -148,3 +194,62 @@
     "message": "수정하려는 사용자의 데이터가 서버에 존재하지 않아요."
 }
 ```
+
+### 사용자의 교환 내역 조회
+> **GET** /api/user/:userId/trade-history
+- 사용자가 특정 기간동안 교환했던 내역을 조회합니다.
+#### Request Parameters
+|Parameter|Target|Type|Description|
+|---|---|---|---|
+|userId|param|number|회원 PK|
+|filter|body|Object|검색 필터|
+|filter.startDate|body|Date|조회 시작할 교환일|
+|filter.endDate|body|Date|조회 종료할 교환일|
+#### Response 200
+```js
+{
+    "message": "교환 내역을 조회했습니다."
+    "histories": {
+        "logId": number,
+        "voucherId": number,
+        "photo": Photo,
+        "originUser": User,
+        "destUser": User,
+        "loggedTime": string,
+    }
+}
+```
+#### Response 403
+```json
+{
+    "message": "해당 기능을 사용할 권한이 없어요."
+}
+```
+
+### 사용자의 배송 주소 목록 조회
+> **GET** /api/user/:userId/shipping-address
+- 사용자의 배송 주소 목록을 조회합니다.
+#### Request Parameters
+|Parameter|Target|Type|Description|
+|---|---|---|---|
+|userId|param|number|회원 PK|
+#### Response 200
+```js
+{
+    "message": "해당 사용자의 배송지 목록을 조회했어요.",
+    "addresses": Address[]
+}
+```
+#### Response 403
+```json
+{
+    "message": "해당 기능을 사용할 권한이 없어요."
+}
+```
+#### Response 404
+```json
+{
+    "message": "수정하려는 사용자의 데이터가 서버에 존재하지 않아요."
+}
+```
+
