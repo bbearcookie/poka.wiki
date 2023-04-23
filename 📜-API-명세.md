@@ -1,14 +1,33 @@
 ## 공통 응답
+
+### 유효성 검사 실패
 #### Response
-- 유효성 검사 실패시의 응답입니다.
 ```json
 {
     "_status": 409,
     "message": "올바른 정보를 입력해주세요!"
-    "errors": {
+    "errors": [{
         "message": "${유효성 검사 부분에서 반환한 메시지}",
         "param": "${오류가 발생한 데이터 필드 명}"
-    }
+    }]
+}
+```
+
+#### 응답 예시
+```json
+{
+    "_status": 409,
+    "message": "올바른 정보를 입력해주세요!",
+    "errors": [
+        {
+            "message": "아이디가 비어있어요.",
+            "param": "username"
+        },
+        {
+            "message": "비밀번호가 비어있어요.",
+            "param": "password"
+        }
+    ]
 }
 ```
 
@@ -29,6 +48,15 @@
 |**GET** /api/user/:userId/trade-history|[사용자의 교환 내역 조회](#사용자의-교환-내역-조회)|
 |**GET** /api/user/:userId/shipping-address|[사용자의 배송 주소 목록 조회](#사용자의-배송-주소-목록-조회)|
 |**POST** /api/user/:userId/shipping-address|[사용자의 배송 주소 등록](#사용자의-배송-주소-등록)|
+
+### [group/](#group-1)
+|API|Description|
+|---|---|
+|**GET** /api/group|[그룹 목록 조회](#그룹-목록-조회)|
+|**POST** /api/group|[그룹 등록](#그룹-등록)|
+|**GET** /api/group/:groupId|[그룹 상세 조회](#그룹-상세-조회)|
+|**PUT** /api/group/:groupId|[그룹 수정](#그룹-수정)|
+|**DELETE** /api/group/:groupId|[그룹 삭제](#그룹-삭제)|
 
 ## auth/
 ### 회원가입
@@ -96,7 +124,6 @@
         "strategy": "local",
     }
 }
-
 {
     "_status": 401,
     "message": "로그인 인증 실패"
@@ -121,7 +148,6 @@
     "role": "user",
     "strategy": "local"
 }
-
 {
     "_status": 404,
     "message": "해당 사용자의 데이터가 서버에 존재하지 않아요."
@@ -143,12 +169,10 @@
     "_status": 200
     "message": "프로필 정보를 수정했어요."
 }
-
 {
     "_status": 403
     "message": "해당 기능을 사용할 권한이 없어요."
 }
-
 {
     "_status": 404
     "message": "수정하려는 사용자의 데이터가 서버에 존재하지 않아요."
@@ -197,7 +221,6 @@
         "loggedTime": "2023-04-20T09:10:16.000Z",
     }]
 }
-
 {
     "_status": 403
     "message": "해당 기능을 사용할 권한이 없어요."
@@ -243,12 +266,10 @@
         }
     ]
 }
-
 {
     "_status": 403,
     "message": "해당 기능을 사용할 권한이 없어요."
 }
-
 {
     "_status": 404,
     "message": "수정하려는 사용자의 데이터가 서버에 존재하지 않아요."
@@ -276,20 +297,172 @@
     "_status": 200,
     "message": "새로운 배송지를 추가했어요."
 }
-
 {
     "_status": 400,
     "message": "배송지는 10개 까지만 추가할 수 있어요."
 }
-
 {
     "_status": 403,
     "message": "해당 기능을 사용할 권한이 없어요."
 }
-
 {
     "_status": 404,
     "message": "해당 사용자의 데이터가 서버에 존재하지 않아요."
 }
 ```
 
+## group/
+### 그룹 목록 조회
+> **GET** /api/group
+- 서비스에서 취급하는 아이돌 그룹 멤버 목록을 조회합니다.
+#### Response
+```json
+{
+    "_status": 200
+    "message": "그룹 목록을 조회했습니다.",
+    "groups": [
+        {
+            "groupId": 1,
+            "name": "BTS",
+            "imageName": "1_1681736074708.png",
+            "memberCount": 7
+        },
+        {
+            "groupId": 2,
+            "name": "TWICE",
+            "imageName": "2_1681736193995.png",
+            "memberCount": 9
+        }
+    ]
+}
+```
+
+### 그룹 등록
+> **POST** /api/group
+- 새로운 아이돌 그룹을 등록합니다.
+#### Request Parameters
+|Parameter|Target|Type|Description|
+|---|---|---|---|
+|name|body|string|그룹 이름|
+|image|body|file|로고 이미지 파일|
+#### Response
+```json
+{
+    "_status": 200,
+    "message": "새로운 그룹을 등록했어요.'"
+}
+{
+    "_status": 403,
+    "message": "해당 기능을 사용할 권한이 없어요."
+}
+```
+
+### 그룹 상세 조회
+> **GET** /api/group/:groupId
+- 특정 그룹의 상세 정보를 조회합니다.
+#### Request Parameters
+|Parameter|Target|Type|Description|
+|---|---|---|---|
+|groupId|param|number|그룹 ID|
+#### Response
+```json
+{
+    "_status": 200,
+    "message": "1번 그룹의 상세 정보를 조회했습니다.",
+    "groupId": 1,
+    "name": "BTS",
+    "imageName": "1_1681736074708.png",
+    "members": [
+        {
+            "groupId": 1,
+            "memberId": 1,
+            "name": "진",
+            "photoCount": 29
+        },
+        {
+            "groupId": 1,
+            "memberId": 2,
+            "name": "슈가",
+            "photoCount": 29
+        },
+        {
+            "groupId": 1,
+            "memberId": 3,
+            "name": "제이홉",
+            "photoCount": 29
+        }
+    ]
+}
+{
+    "_status": 404,
+    "message": "해당 그룹의 데이터가 서버에 존재하지 않아요."
+}
+```
+
+### 그룹 수정
+> **PUT** /api/group/:groupId
+- 그룹 정보를 수정합니다.
+#### Request Parameters
+|Parameter|Target|Type|Description|
+|---|---|---|---|
+|groupId|param|number|그룹 ID|
+|name|body|string|그룹 이름|
+|image|body|file|로고 이미지 파일|
+#### Response
+```json
+{
+    "_status": 400,
+    "message": "그룹 정보를 수정했어요."
+}
+{
+    "_status": 403,
+    "message": "해당 기능을 사용할 권한이 없어요."
+}
+{
+    "_status": 404,
+    "message": "수정하려는 그룹을 찾지 못했어요."
+}
+```
+
+### 그룹 삭제
+> **DELETE** /api/group/:groupId
+- 그룹을 삭제합니다.
+#### Request Parameters
+|Parameter|Target|Type|Description|
+|---|---|---|---|
+|groupId|param|number|그룹 ID|
+#### Response
+```json
+{
+    "_status": 200,
+    "message": "그룹 BTS 을(를) 수정했어요."
+}
+{
+    "_status": 400,
+    "message": "해당 그룹의 멤버를 먼저 지워주세요."
+}
+{
+    "_status": 403,
+    "message": "해당 기능을 사용할 권한이 없어요."
+}
+{
+    "_status": 404,
+    "message": "해당 그룹의 데이터가 서버에 존재하지 않아요."
+}
+```
+
+
+### 제목
+> API정보
+- 설명
+#### Request Parameters
+|Parameter|Target|Type|Description|
+|---|---|---|---|
+|userId|param|number|회원 PK|
+#### Response
+```json
+{
+    "_status": 403,
+    "message": "해당 기능을 사용할 권한이 없어요."
+}
+```
