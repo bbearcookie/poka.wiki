@@ -101,7 +101,7 @@
 ### 사용자 상세 조회
 > **GET** /api/user/:userId
 - 사용자의 상세 정보를 조회합니다.
-
+#### Request Parameters
 |Parameter|Target|Type|Description|
 |---|---|---|---|
 |userId|param|number|회원 PK|
@@ -119,5 +119,32 @@
 ```json
 {
     "message": "해당 사용자의 데이터가 서버에 존재하지 않아요."
+}
+```
+
+### 사용자 프로필 변경
+> **PUT** /api/user/:userId/profile
+#### Request Parameters
+|Parameter|Target|Type|Description|
+|---|---|---|---|
+|userId|param|number|회원 PK|
+|nickname|body|string|닉네임|
+|image|body|file|이미지 파일|
+#### Response 200
+```json
+{
+    "message": "프로필 정보를 수정했어요."
+}
+```
+#### Response 403
+```json
+{
+    "message": "해당 기능을 사용할 권한이 없어요."
+}
+```
+#### Response 404
+```json
+{
+    "message": "수정하려는 사용자의 데이터가 서버에 존재하지 않아요."
 }
 ```
