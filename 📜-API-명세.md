@@ -954,7 +954,7 @@
 
 ### 소유권으로 등록한 교환글 조회
 > **GET** /api/voucher/:voucherId/trade
-- 특정 소유권으로 등록한 교환글 중에서 가징 교환이 완료되지 않은 교환글을 조회합니다.
+- 특정 소유권으로 등록한 교환글 중에서 아직 교환이 완료되지 않은 교환글을 조회합니다.
 #### Request Parameters
 |Parameter|Target|Type|Description|
 |---|---|---|---|
