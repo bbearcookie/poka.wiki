@@ -9,7 +9,7 @@
 #### Response
 ```json
 {
-    "_status": 403,
-    "message": "해당 기능을 사용할 권한이 없어요."
+    "_status": 200,
+    "message": "요청 성공"
 }
 ```
