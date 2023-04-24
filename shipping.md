@@ -1,4 +1,16 @@
 ## API 목록
+|API|Description|
+|---|---|
+|**PUT** /api/shipping/address/:addressId|[배송지 수정](#배송지-수정)|
+|**DELETE** /api/shipping/address/:addressId|[배송지 삭제](#배송지-삭제)|
+|**PATCH** /api/shipping/address/:addressId/prime|[기본 배송지 변경](#기본-배송지-변경)|
+|**GET** /api/shipping/request|[배송 요청 목록 조회](#배송-요청-목록-조회)|
+|**POST** /api/shipping/request|[배송 요청 등록](#배송-요청-등록)|
+|**GET** /api/shipping/request/:requestId|[배송 요청 상세 조회](#배송-요청-상세-조회)|
+|**DELETE** /api/shipping/request/:requestId|[배송 요청 삭제](#배송-요청-삭제)|
+|**POST** /api/shipping/request/:requestId/payment|[결제 검증](#결제-검증)|
+|**POST** /api/shipping/request/:requestId/refund|[결제 환불](#결제-환불)|
+|**POST** /api/shipping/request/:requestId/approve|[발송 완료 처리](#발송-완료-처리)|
 ---
 
 ### 배송지 수정
