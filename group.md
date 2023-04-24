@@ -1,3 +1,14 @@
+## API 목록
+|API|Description|
+|---|---|
+|**GET** /api/group|[그룹 목록 조회](#그룹-목록-조회)|
+|**POST** /api/group|[그룹 등록](#그룹-등록)|
+|**GET** /api/group/:groupId|[그룹 상세 조회](#그룹-상세-조회)|
+|**PUT** /api/group/:groupId|[그룹 수정](#그룹-수정)|
+|**DELETE** /api/group/:groupId|[그룹 삭제](#그룹-삭제)|
+|**POST** /api/group/:groupId/member|[멤버 추가](#멤버-추가)|
+---
+
 ### 그룹 목록 조회
 > **GET** /api/group
 - 서비스에서 취급하는 아이돌 그룹 멤버 목록을 조회합니다.
