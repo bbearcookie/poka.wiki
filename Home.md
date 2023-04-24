@@ -16,15 +16,15 @@
 |**GET** /api/user/:userId/shipping-address|[사용자의 배송 주소 목록 조회](https://github.com/bbearcookie/poka/wiki/user#사용자의-배송-주소-목록-조회)|
 |**POST** /api/user/:userId/shipping-address|[사용자의 배송 주소 등록](https://github.com/bbearcookie/poka/wiki/user#사용자의-배송-주소-등록)|
 
-### [group/](#group-1)
+### [group/](https://github.com/bbearcookie/poka/wiki/group)
 |API|Description|
 |---|---|
-|**GET** /api/group|[그룹 목록 조회](#그룹-목록-조회)|
-|**POST** /api/group|[그룹 등록](#그룹-등록)|
-|**GET** /api/group/:groupId|[그룹 상세 조회](#그룹-상세-조회)|
-|**PUT** /api/group/:groupId|[그룹 수정](#그룹-수정)|
-|**DELETE** /api/group/:groupId|[그룹 삭제](#그룹-삭제)|
-|**POST** /api/group/:groupId/member|[멤버 추가](#멤버-추가)|
+|**GET** /api/group|[그룹 목록 조회](https://github.com/bbearcookie/poka/wiki/group#그룹-목록-조회)|
+|**POST** /api/group|[그룹 등록](https://github.com/bbearcookie/poka/wiki/group#그룹-등록)|
+|**GET** /api/group/:groupId|[그룹 상세 조회](https://github.com/bbearcookie/poka/wiki/group#그룹-상세-조회)|
+|**PUT** /api/group/:groupId|[그룹 수정](https://github.com/bbearcookie/poka/wiki/group#그룹-수정)|
+|**DELETE** /api/group/:groupId|[그룹 삭제](https://github.com/bbearcookie/poka/wiki/group#그룹-삭제)|
+|**POST** /api/group/:groupId/member|[멤버 추가](https://github.com/bbearcookie/poka/wiki/group#멤버-추가)|
 
 ### [member/](#member-1)
 |API|Description|
