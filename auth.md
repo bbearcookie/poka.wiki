@@ -1,3 +1,11 @@
+### API 목록
+|API|Description|
+|---|---|
+|**POST** /api/auth/signup|[회원가입](#회원가입)|
+|**POST** /api/auth/login|[로그인](#로그인)|
+|**POST** /api/auth/logout|[로그아웃](#로그아웃)|
+|**POST** /api/auth/verify|[로그인 토큰 검증](#로그인-토큰-검증)|
+
 ### 회원가입
 > **POST** /api/auth/signup
 - 요청 받은 파라미터로 데이터베이스에 새로운 회원 정보를 생성합니다.
