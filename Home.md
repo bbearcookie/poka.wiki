@@ -7,14 +7,14 @@
 |**POST** /api/auth/logout|[로그아웃](https://github.com/bbearcookie/poka/wiki/auth#로그아웃)|
 |**POST** /api/auth/verify|[로그인 토큰 검증](https://github.com/bbearcookie/poka/wiki/auth#로그인-토큰-검증)|
 
-### [user/](#user-1)
+### [user/](https://github.com/bbearcookie/poka/wiki/user)
 |API|Description|
 |---|---|
-|**GET** /api/user/:userId|[사용자 상세 조회](#사용자-상세-조회)|
-|**PUT** /api/user/:userId/profile|[사용자 프로필 변경](#사용자-프로필-변경)|
-|**GET** /api/user/:userId/trade-history|[사용자의 교환 내역 조회](#사용자의-교환-내역-조회)|
-|**GET** /api/user/:userId/shipping-address|[사용자의 배송 주소 목록 조회](#사용자의-배송-주소-목록-조회)|
-|**POST** /api/user/:userId/shipping-address|[사용자의 배송 주소 등록](#사용자의-배송-주소-등록)|
+|**GET** /api/user/:userId|[사용자 상세 조회](https://github.com/bbearcookie/poka/wiki/user#사용자-상세-조회)|
+|**PUT** /api/user/:userId/profile|[사용자 프로필 변경](https://github.com/bbearcookie/poka/wiki/user#사용자-프로필-변경)|
+|**GET** /api/user/:userId/trade-history|[사용자의 교환 내역 조회](https://github.com/bbearcookie/poka/wiki/user#사용자의-교환-내역-조회)|
+|**GET** /api/user/:userId/shipping-address|[사용자의 배송 주소 목록 조회](https://github.com/bbearcookie/poka/wiki/user#사용자의-배송-주소-목록-조회)|
+|**POST** /api/user/:userId/shipping-address|[사용자의 배송 주소 등록](https://github.com/bbearcookie/poka/wiki/user#사용자의-배송-주소-등록)|
 
 ### [group/](#group-1)
 |API|Description|
