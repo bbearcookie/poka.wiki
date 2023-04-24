@@ -1,4 +1,11 @@
 ## API 목록
+|API|Description|
+|---|---|
+|**GET** /api/photo|[포토카드 목록 조회](#포토카드-목록-조회)|
+|**POST** /api/photo|[포토카드 등록](#포토카드-등록)|
+|**GET** /api/photo/:photocardId|[포토카드 상세 조회](#포토카드-상세-조회)|
+|**PUT** /api/photo/:photocardId|[포토카드 수정](#포토카드-수정)|
+|**DELETE** /api/photo/:photocardId|[포토카드 삭제](#포토카드-삭제)|
 ---
 
 ### 포토카드 목록 조회
