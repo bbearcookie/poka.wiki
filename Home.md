@@ -1,4 +1,4 @@
-## API 목록
+## 📜 API 목록
 ### [auth/](https://github.com/bbearcookie/poka/wiki/auth)
 |API|Description|
 |---|---|
