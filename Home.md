@@ -1,45 +1,3 @@
-## 공통 응답
-
-### 유효성 검사 실패
-#### Response
-```json
-{
-    "_status": 409,
-    "message": "올바른 정보를 입력해주세요!"
-    "errors": [{
-        "message": "${유효성 검사 부분에서 반환한 메시지}",
-        "param": "${오류가 발생한 데이터 필드 명}"
-    }]
-}
-```
-
-#### 응답 예시
-```json
-{
-    "_status": 409,
-    "message": "올바른 정보를 입력해주세요!",
-    "errors": [
-        {
-            "message": "아이디가 비어있어요.",
-            "param": "username"
-        },
-        {
-            "message": "비밀번호가 비어있어요.",
-            "param": "password"
-        }
-    ]
-}
-```
-
-### 권한 실패
-#### Response
-```json
-{
-    "_status": 403,
-    "message": "해당 기능을 사용할 권한이 없어요."
-}
-```
-
 ## API 목록
 ### [auth/](#auth-1)
 |API|Description|
@@ -119,3 +77,44 @@
 |**POST** /api/shipping/request/:requestId/payment|[결제 검증](#결제-검증)|
 |**POST** /api/shipping/request/:requestId/refund|[결제 환불](#결제-환불)|
 |**POST** /api/shipping/request/:requestId/approve|[발송 완료 처리](#발송-완료-처리)|
+
+## 공통 응답
+### 유효성 검사 실패
+#### Response
+```json
+{
+    "_status": 409,
+    "message": "올바른 정보를 입력해주세요!"
+    "errors": [{
+        "message": "${유효성 검사 부분에서 반환한 메시지}",
+        "param": "${오류가 발생한 데이터 필드 명}"
+    }]
+}
+```
+
+#### 응답 예시
+```json
+{
+    "_status": 409,
+    "message": "올바른 정보를 입력해주세요!",
+    "errors": [
+        {
+            "message": "아이디가 비어있어요.",
+            "param": "username"
+        },
+        {
+            "message": "비밀번호가 비어있어요.",
+            "param": "password"
+        }
+    ]
+}
+```
+
+### 권한 실패
+#### Response
+```json
+{
+    "_status": 403,
+    "message": "해당 기능을 사용할 권한이 없어요."
+}
+```
