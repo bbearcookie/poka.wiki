@@ -1,6 +1,6 @@
 ## API 작성틀
 ### 제목
-> API정보
+> API METHOD, URI
 - 설명
 #### Request Parameters
 |Parameter|Target|Type|Description|
