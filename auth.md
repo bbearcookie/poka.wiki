@@ -1,4 +1,4 @@
-## 회원가입
+### 회원가입
 > **POST** /api/auth/signup
 - 요청 받은 파라미터로 데이터베이스에 새로운 회원 정보를 생성합니다.
 #### Request Parameters
@@ -16,7 +16,7 @@
 }
 ```
 
-## 로그인
+### 로그인
 > **POST** /api/auth/login
 - 요청 받은 파라미터로 로그인하고 액세스 토큰을 요청합니다.
 #### Request Parameters
@@ -38,7 +38,7 @@
 }
 ```
 
-## 로그아웃
+### 로그아웃
 > **POST** /api/auth/logout
 - 브라우저의 `httpOnly` 쿠키에 보관된 사용자의 액세스 토큰 정보를 삭제합니다.
 #### Response
