@@ -2,7 +2,7 @@
 ### [auth/](https://github.com/bbearcookie/poka/wiki/auth)
 |API|Description|
 |---|---|
-|**POST** /api/auth/signup|[회원가입](#회원가입)|
+|**POST** /api/auth/signup|[회원가입](https://github.com/bbearcookie/poka/wiki/auth#회원가입)|
 |**POST** /api/auth/login|[로그인](#로그인)|
 |**POST** /api/auth/logout|[로그아웃](#로그아웃)|
 |**POST** /api/auth/verify|[로그인 토큰 검증](#로그인-토큰-검증)|
