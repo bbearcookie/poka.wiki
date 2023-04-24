@@ -1,5 +1,5 @@
 ## API 목록
-### [auth/](#auth-1)
+### [auth/](/auth)
 |API|Description|
 |---|---|
 |**POST** /api/auth/signup|[회원가입](#회원가입)|
