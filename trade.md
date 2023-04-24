@@ -1,4 +1,13 @@
 ## API 목록
+|API|Description|
+|---|---|
+|**GET** /api/trade|[교환글 목록 조회](#교환글-목록-조회)|
+|**POST** /api/trade|[교환글 등록](#교환글-등록)|
+|**GET** /api/trade/:tradeId|[교환글 상세 조회](#교환글-상세-조회)|
+|**PUT** /api/trade/:tradeId|[교환글 수정](#교환글-수정)|
+|**DELETE** /api/trade/:tradeId|[교환글 삭제](#교환글-삭제)|
+|**GET** /api/trade/:tradeId/exchange|[교환 가능한 소유권 조회](#교환-가능한-소유권-조회)|
+|**POST** /api/trade/:tradeId/exchange|[교환](#교환)|
 ---
 
 ### 교환글 목록 조회
