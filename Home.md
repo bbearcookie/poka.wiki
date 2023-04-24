@@ -1,5 +1,5 @@
 ## API 목록
-### [auth/](github.com/bbearcookie/poka/wiki/auth)
+### [auth/](https://github.com/bbearcookie/poka/wiki/auth)
 |API|Description|
 |---|---|
 |**POST** /api/auth/signup|[회원가입](#회원가입)|
