@@ -1,4 +1,12 @@
 ## API 목록
+|API|Description|
+|---|---|
+|**GET** /api/voucher|[소유권 목록 조회](#소유권-목록-조회)|
+|**POST** /api/voucher|[소유권 발급](#소유권-발급)|
+|**GET** /api/voucher/:voucherId|[소유권 상세 조회](#소유권-상세-조회)|
+|**DELETE** /api/voucher/:voucherId|[소유권 삭제](#소유권-삭제)|
+|**GET** /api/voucher/:voucherId/log|[소유권 기록 조회](#소유권-기록-조회)|
+|**GET** /api/voucher/:voucherId/trade|[소유권으로 등록한 교환글 조회](#소유권으로-등록한-교환글-조회)|
 ---
 
 ### 소유권 목록 조회
